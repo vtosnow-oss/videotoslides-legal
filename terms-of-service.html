@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - Video to Slides</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #7c5cfc;
+            --primary-dark: #6a4dd4;
+            --bg-dark: #0f0f12;
+            --bg-secondary: #1a1a1f;
+            --text-primary: #e8e8ed;
+            --text-secondary: #a0a0a8;
+            --border-color: #2a2a30;
+            --accent: #7c5cfc;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a2e 100%);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .logo::before {
+            content: '';
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .hero {
+            margin-bottom: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, #9d7dff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .last-updated {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        ol, ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        li strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .highlight-box {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            margin-bottom: 1.5rem;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--bg-secondary);
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border-color);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            max-width: 900px;
+            margin: 2rem auto 0;
+            padding: 2rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">Video to Slides</a>
+            <nav>
+                <a href="#privacy-policy">Privacy Policy</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>Terms of Service</h1>
+            <p class="last-updated">Last Updated: March 12, 2026</p>
+            <p class="intro">
+                Please read these Terms of Service carefully before using the Video to Slides extension. By accessing, installing, or using this extension, you agree to be bound by these Terms of Service, our End User License Agreement, and our Disclaimer of Liability. If you do not agree to these terms, please do not use the extension.
+            </p>
+        </div>
+
+        <!-- TERMS OF SERVICE -->
+        <section id="terms">
+            <h2>Terms of Service</h2>
+
+            <h3>1. Agreement to Terms and Modification</h3>
+            <p>
+                By accessing or using the Video to Slides extension (the "Service"), you agree to be bound by these Terms of Service. We reserve the right to modify these terms at any time. Modifications will be effective immediately upon posting to our website. Your continued use of the Service following the posting of modified terms will mean that you accept and agree to the changes. It is your responsibility to review these terms periodically for updates. We will make reasonable efforts to notify users of material changes, but it is ultimately your responsibility to stay informed.
+            </p>
+
+            <h3>2. Service Description and No Warranty on Accuracy</h3>
+            <p>
+                The Video to Slides extension is a software tool designed to convert video content from web pages into slide presentations. The Service is provided on an "as-is" basis. We make no representations or warranties regarding the accuracy, completeness, or reliability of the converted slides. The conversion process is dependent on the quality and format of source video content, and we cannot guarantee that all conversions will be accurate, properly formatted, or suitable for all purposes. You acknowledge that the output quality may vary depending on factors beyond our control, including but not limited to video source quality, encoding, resolution, and content complexity.
+            </p>
+
+            <h3>3. Eligibility</h3>
+            <p>
+                You must be at least 13 years of age to use the Video to Slides extension. By using this Service, you represent and warrant that you are at least 13 years old and have the legal capacity to enter into this agreement. If you are under 13, you may not use this Service. If you are between 13 and 18 years old, you should obtain parental consent before using this Service. We reserve the right to verify your age and refuse service to anyone who does not meet these eligibility requirements.
+            </p>
+
+            <h3>4. Acceptable Use</h3>
+            <p>
+                You agree to use the Video to Slides extension only for lawful purposes and in a way that does not infringe upon the rights of others or restrict their use and enjoyment of the Service. Prohibited behaviors include harassing or causing distress or inconvenience to any person, transmitting obscene or offensive content, or disrupting the normal flow of dialogue within our platform.
+            </p>
+
+            <h3>5. Prohibited Uses</h3>
+            <p>
+                You agree not to use the Video to Slides extension for any of the following prohibited purposes. Violation of any of these terms may result in immediate termination of your access:
+            </p>
+            <ol>
+                <li><strong>Copyright Infringement:</strong> Converting, downloading, or storing video content that is protected by copyright unless you have obtained proper authorization from the copyright holder. This includes using the Service to create derivative works or redistribute copyrighted material in any form.</li>
+                <li><strong>Digital Rights Management (DRM) Circumvention:</strong> Using the Service to bypass, circumvent, or disable any digital rights management, copy protection, or access control measures, including DRM-protected videos, encrypted content, or region-restricted content.</li>
+                <li><strong>Intellectual Property Violation:</strong> Converting, downloading, or storing content that violates any intellectual property rights, including patents, trademarks, trade secrets, or moral rights of any person or entity.</li>
+                <li><strong>Recording Paid Content:</strong> Converting or recording video content from subscription services, paid platforms, or premium content providers without authorization. This includes but is not limited to educational platforms, streaming services, corporate training systems, and premium educational content.</li>
+                <li><strong>Commercial Redistribution:</strong> Using the Service to convert content for commercial purposes, resale, or redistribution. You may not use converted slides to create competing products, charge others for access to converted content, or incorporate converted content into commercial offerings without proper licensing and authorization.</li>
+                <li><strong>Illegal Content:</strong> Converting, downloading, or storing any content that is illegal in your jurisdiction, including content that promotes violence, illegal activities, hatred, discrimination, or harm to any individual or group.</li>
+                <li><strong>Surveillance and Privacy Violation:</strong> Using the Service to convert, record, or store content in a manner that violates another person's privacy, including recording individuals without their consent or creating surveillance materials.</li>
+                <li><strong>Reverse Engineering:</strong> Attempting to reverse engineer, decompile, disassemble, or otherwise extract the source code or underlying technology of the Video to Slides extension or any of its components.</li>
+                <li><strong>Derivative Works Without Authorization:</strong> Creating derivative works, modifications, or enhancements to converted content or the Service itself without obtaining proper authorization, except as expressly permitted by these Terms.</li>
+                <li><strong>Removal of Legal Notices:</strong> Removing, obscuring, or altering any legal notices, copyright notices, proprietary markings, or attribution information from converted content or the Service.</li>
+                <li><strong>Malware and Security Threats:</strong> Uploading, transmitting, or distributing any viruses, malware, trojans, worms, ransomware, or any other malicious code or content that could harm the Service, users, or their devices.</li>
+                <li><strong>Disruption of Infrastructure:</strong> Attempting to disrupt, overload, or interfere with the normal operation of the Service, including denial-of-service attacks, spam, or excessive use that strains system resources.</li>
+                <li><strong>Assisting Others in Violation:</strong> Facilitating, encouraging, or assisting any other person in engaging in any of the prohibited activities listed above.</li>
+            </ol>
+
+            <h3>6. Content Responsibility</h3>
+            <p>
+                You are solely and exclusively responsible for all content that you convert, download, store, process, or share using the Video to Slides extension. This includes determining whether you have the legal right to convert video content, ensuring your use complies with all applicable laws and regulations, obtaining all necessary permissions and licenses, and verifying that your use does not infringe third-party rights. We assume no responsibility for any content processed through the Service, and you indemnify us against any claims arising from your use of the Service.
+            </p>
+
+            <h3>7. Subscription and Pricing</h3>
+            <p>
+                The Video to Slides extension is available in two tiers:
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tier</th>
+                        <th>Price</th>
+                        <th>Monthly Limit</th>
+                        <th>Features</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Free</strong></td>
+                        <td>$0.00</td>
+                        <td>5 slides per month</td>
+                        <td>Basic conversion, standard templates</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Premium</strong></td>
+                        <td>$0.99/month</td>
+                        <td>Unlimited</td>
+                        <td>Full conversion, advanced features, priority support</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box">
+                <strong>ALL SALES ARE FINAL - NO REFUNDS UNDER ANY CIRCUMSTANCES</strong>
+                <p>
+                    By purchasing a Premium subscription or making any payment to the Video to Slides Service, you explicitly agree and understand that:
+                </p>
+                <ol>
+                    <li>All payments for Premium subscriptions are non-refundable and constitute a final sale, regardless of whether you use the Service.</li>
+                    <li>We will not issue refunds or credits for any reason whatsoever, including but not limited to: dissatisfaction with the Service, technical problems or bugs, poor conversion quality, changed circumstances, cancellation of subscriptions, accidental purchases, or billing errors.</li>
+                    <li>No refunds will be issued even if conversion results do not meet your expectations, even if the Service becomes unavailable during your subscription period, or even if you decide to cancel shortly after purchase.</li>
+                    <li>Refunds will not be issued for duplicate charges, even if the error was caused by our system, unless a full refund is required by law in your jurisdiction.</li>
+                    <li>All refund requests will be denied without exception. This policy is absolute and applies universally to all users and all circumstances.</li>
+                    <li>We do not offer partial refunds for unused portions of subscription periods. Your monthly payment grants access for the full calendar month regardless of when you start or stop using the Service.</li>
+                    <li>Your subscription will automatically renew each month unless you cancel. We may charge your payment method without additional notice for renewal, and you authorize all such charges.</li>
+                    <li>This no-refund policy survives termination of your account and applies retroactively to all previous purchases.</li>
+                </ol>
+            </div>
+
+            <p>
+                By proceeding with any purchase, you acknowledge that you have read, understood, and agree to this no-refund policy in its entirety. This policy is binding and non-negotiable.
+            </p>
+
+            <h3>8. Price Changes and Cancellation</h3>
+            <p>
+                We reserve the right to change subscription prices at any time. If we change prices, we will notify you at least 30 days in advance. Your continued use of the paid Service following such notification constitutes acceptance of the new price. You may cancel your subscription at any time through your account settings or by contacting us. Cancellation will take effect at the end of your current billing cycle. You are responsible for canceling your subscription before the renewal date if you do not wish to be charged for the next period.
+            </p>
+
+            <h3>9. Intellectual Property Rights</h3>
+            <p>
+                The Video to Slides extension, including all software, code, design, graphics, text, and other content, is the exclusive property of Video to Slides, Inc. (or our licensors) and is protected by copyright, trademark, and other intellectual property laws. You may not claim ownership of the Service or any of its components. Your feedback, suggestions, and comments about the Service may be used by us without restriction or compensation to you. We retain all rights to the Service and any improvements or modifications we make based on user feedback.
+            </p>
+
+            <h3>10. Termination Without Notice</h3>
+            <p>
+                We reserve the right to terminate your access to the Video to Slides extension immediately and without advance notice or cause if we determine that you have violated these Terms of Service, engaged in prohibited conduct, or if we believe your use poses a risk to the Service, other users, or our business. Upon termination, you lose all access to the Service and any associated benefits. We are not liable for any damages resulting from termination, including loss of converted content or subscription fees.
+            </p>
+        </section>
+
+        <!-- END USER LICENSE AGREEMENT -->
+        <section id="eula">
+            <h2>End User License Agreement (EULA)</h2>
+
+            <h3>1. License Grant</h3>
+            <p>
+                Subject to your compliance with these Terms of Service, we grant you a limited, non-exclusive, non-transferable, and revocable license to use the Video to Slides extension on a single device for your personal, non-commercial use. This license does not permit you to transfer, sublicense, rent, lease, or lend the extension to others.
+            </p>
+
+            <h3>2. License Restrictions</h3>
+            <p>
+                You may not and agree not to:
+            </p>
+            <ol>
+                <li>Copy, duplicate, or reproduce any portion of the Video to Slides extension or its documentation.</li>
+                <li>Modify, adapt, translate, or create derivative works based on the extension without express written consent.</li>
+                <li>Decompile, reverse engineer, disassemble, or attempt to derive the source code of the extension.</li>
+                <li>Rent, lease, lend, sell, redistribute, or transfer the extension to third parties.</li>
+                <li>Remove or alter any proprietary notices, labels, or marks contained within the extension.</li>
+                <li>Use the extension in any manner that violates applicable laws or infringes third-party rights.</li>
+                <li>Circumvent, disable, or interfere with any security features, access controls, or technical protection measures.</li>
+            </ol>
+
+            <h3>3. Reservation of Rights</h3>
+            <p>
+                All rights not expressly granted to you in this agreement are reserved and retained by us. The extension is licensed, not sold. You own no rights to the extension or its components beyond the limited license granted here.
+            </p>
+
+            <h3>4. Updates and Modifications</h3>
+            <p>
+                We may update, modify, enhance, or discontinue the Video to Slides extension at any time. Updates may be provided automatically, and you agree to install and use updated versions. We have no obligation to provide backward compatibility or maintain features you currently rely upon.
+            </p>
+
+            <h3>5. Termination of License</h3>
+            <p>
+                This license is effective until terminated. Your rights terminate automatically if you violate any term of this EULA. Upon termination, you must immediately cease using the extension and uninstall it from your device.
+            </p>
+
+            <h3>6. Export Compliance</h3>
+            <p>
+                The Video to Slides extension may be subject to export control laws, including the U.S. Export Administration Regulations (EAR). You agree not to export or re-export the extension to prohibited countries or persons, including those subject to U.S. government sanctions.
+            </p>
+        </section>
+
+        <!-- DISCLAIMER OF LIABILITY -->
+        <section id="disclaimer">
+            <h2>Disclaimer of Liability</h2>
+
+            <h3>1. AS-IS / AS-AVAILABLE Disclaimer</h3>
+            <p>
+                The Video to Slides extension is provided on an "AS-IS" and "AS-AVAILABLE" basis. We make no representations or warranties of any kind, express or implied, regarding the extension, its functionality, performance, or suitability for any particular purpose.
+            </p>
+
+            <h3>2. Disclaimer of All Warranties</h3>
+            <p>
+                We specifically disclaim all warranties, including:
+            </p>
+            <ol>
+                <li>Warranties of merchantability, fitness for a particular purpose, and non-infringement.</li>
+                <li>Warranties that the extension will be error-free, uninterrupted, or always available.</li>
+                <li>Warranties that the extension will function on all devices, operating systems, or configurations.</li>
+                <li>Warranties regarding the accuracy, completeness, or usefulness of any converted content or slide output.</li>
+                <li>Warranties that any defects or errors in the extension will be corrected or fixed.</li>
+                <li>Warranties that using the extension is safe, secure, or free from malware or security vulnerabilities.</li>
+                <li>All other warranties, whether oral, written, statutory, or otherwise implied by law.</li>
+            </ol>
+
+            <h3>3. Limitation of Liability</h3>
+            <p>
+                To the fullest extent permitted by law, we shall not be liable for any indirect, incidental, special, consequential, punitive, or exemplary damages, or any damages for loss of profits, goodwill, use, data, or other intangible losses arising from or related to your use of (or inability to use) the Video to Slides extension, even if we have been advised of the possibility of such damages. This limitation applies to all claims arising under any legal theory, whether based on warranty, contract, tort (including negligence), strict liability, or any other basis.
+            </p>
+
+            <p>
+                We specifically exclude liability for damages including, but not limited to:
+            </p>
+            <ol>
+                <li>Loss or corruption of converted files, slides, or data.</li>
+                <li>Loss of business opportunity, revenue, or income.</li>
+                <li>Loss of anticipated savings or profits.</li>
+                <li>Loss of reputation or goodwill.</li>
+                <li>Losses resulting from service interruptions, outages, or unavailability.</li>
+                <li>Losses resulting from poor conversion quality, inaccurate results, or unsatisfactory output.</li>
+                <li>Losses resulting from infringement of third-party rights or copyright claims.</li>
+                <li>Losses resulting from technical failures, bugs, or errors in the extension.</li>
+                <li>Losses resulting from unauthorized access to your account or data breach.</li>
+                <li>All other losses that cannot be directly attributed to our gross negligence or willful misconduct.</li>
+            </ol>
+
+            <h3>4. Aggregate Liability Cap</h3>
+            <p>
+                In no event shall our total aggregate liability to you for all claims related to the Video to Slides extension exceed the greater of: (i) $1.00 USD, or (ii) the total amount you have paid to us in subscription fees during the 12 months preceding the claim. Some jurisdictions do not allow the limitation or exclusion of liability, so this limitation may not apply to you.
+            </p>
+
+            <h3>5. Indemnification</h3>
+            <p>
+                You agree to indemnify, defend, and hold harmless Video to Slides, Inc., and its officers, directors, employees, agents, and affiliates from and against any claims, damages, losses, and expenses (including reasonable attorneys' fees) arising from or related to:
+            </p>
+            <ol>
+                <li>Your use of the Video to Slides extension in violation of these Terms of Service.</li>
+                <li>Any content you convert, download, or process using the extension, including claims that such content infringes third-party rights.</li>
+                <li>Your violation of any law, regulation, or third-party right.</li>
+                <li>Your violation of any rights of another person or entity.</li>
+                <li>Any claim that content you converted or created infringes intellectual property rights.</li>
+                <li>Any other liability arising from your use of the Service.</li>
+            </ol>
+            <p>
+                This indemnification obligation survives termination of these Terms and your use of the Service.
+            </p>
+
+            <h3>6. Copyright Disclaimer</h3>
+            <p>
+                The Video to Slides extension is designed for educational purposes and personal use. It is not designed to encourage, facilitate, or assist in copyright infringement. You are solely responsible for ensuring your use complies with copyright law and the terms of service of any website or platform whose content you convert. We disclaim all liability for copyright infringement claims arising from your use of the Service.
+            </p>
+
+            <h3>7. Force Majeure</h3>
+            <p>
+                We are not liable for any failure or delay in performing our obligations if such failure or delay results from circumstances beyond our reasonable control, including acts of God, natural disasters, war, terrorism, pandemics, government action, or other force majeure events.
+            </p>
+
+            <h3>8. Assumption of Risk</h3>
+            <p>
+                You assume all risk associated with using the Video to Slides extension, including the risk that it may not function as expected, may contain errors or bugs, or may cause damage to your device. You assume responsibility for backing up your files and data.
+            </p>
+
+            <h3>9. No Liability for Third-Party Actions</h3>
+            <p>
+                We are not liable for any actions, errors, omissions, or failures of third parties, including website owners, content providers, payment processors, or other third-party services that may be accessed through or integrated with the extension.
+            </p>
+
+            <h3>10. Waiver of Claims</h3>
+            <p>
+                If you do not bring a claim within one year after the cause of action arises, you waive the right to bring that claim entirely. This one-year limitation period applies regardless of the type of claim or the applicable law.
+            </p>
+
+            <h3>11. Binding Arbitration and Class Action Waiver</h3>
+            <p>
+                Any dispute, claim, or controversy arising from or relating to these Terms of Service, the extension, or your use thereof shall be resolved by binding arbitration administered by JAMS (Judicial Arbitration and Mediation Services) under its rules and procedures then in effect. The arbitration shall be conducted in English before a single neutral arbitrator. You agree to pay your own attorneys' fees and expenses unless the arbitrator awards fees to you as permitted by applicable law.
+            </p>
+            <p>
+                BY ENTERING INTO THIS ARBITRATION CLAUSE, YOU WAIVE YOUR RIGHT TO A JURY TRIAL AND YOUR RIGHT TO BRING OR PARTICIPATE IN A CLASS ACTION, CLASS ARBITRATION, OR REPRESENTATIVE ACTION AGAINST US. ALL DISPUTES MUST BE BROUGHT IN AN INDIVIDUAL CAPACITY, AND NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY CLASS OR REPRESENTATIVE PROCEEDING.
+            </p>
+
+            <h3>12. Severability</h3>
+            <p>
+                If any provision of these Terms of Service is found to be invalid, illegal, or unenforceable, that provision shall be modified to the minimum extent necessary to make it enforceable, or if that is not possible, it shall be severed. The remaining provisions shall continue in full force and effect.
+            </p>
+
+            <h3>13. Entire Agreement</h3>
+            <p>
+                These Terms of Service, together with our Privacy Policy, constitute the entire agreement between you and us regarding the Video to Slides extension and supersede all prior negotiations, understandings, and agreements, whether oral or written.
+            </p>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>
+                If you have questions about these Terms of Service, the EULA, or this Disclaimer of Liability, please contact us at:
+            </p>
+            <p>
+                <strong>Email:</strong> <a href="mailto:salfahad285@gmail.com" style="color: var(--primary); text-decoration: none;">salfahad285@gmail.com</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Video to Slides</h4>
+                <ul>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="mailto:salfahad285@gmail.com">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Video to Slides. All rights reserved. | Last Updated: March 12, 2026</p>
+        </div>
+    </footer>
+</body>
+</html>

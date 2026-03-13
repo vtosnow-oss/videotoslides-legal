@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Video to Slides</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #7c5cfc;
+            --primary-dark: #6a4dd4;
+            --bg-dark: #0f0f12;
+            --bg-secondary: #1a1a1f;
+            --text-primary: #e8e8ed;
+            --text-secondary: #a0a0a8;
+            --border-color: #2a2a30;
+            --accent: #7c5cfc;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a1a2e 100%);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .logo::before {
+            content: '';
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .hero {
+            margin-bottom: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, #9d7dff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .last-updated {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        em {
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        ol, ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        li strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .highlight-box {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Data Handling Table */
+        table {
+            width: 100%;
+            margin-bottom: 1.5rem;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--bg-secondary);
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border-color);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--bg-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            max-width: 900px;
+            margin: 2rem auto 0;
+            padding: 2rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 0.75rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">Video to Slides</a>
+            <nav>
+                <a href="terms-of-service.html">Terms of Service</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>Privacy Policy</h1>
+            <p class="last-updated">Last Updated: March 12, 2026</p>
+            <p class="intro">
+                Your privacy is important to us. This Privacy Policy explains how the Video to Slides extension handles your data. The short version: <strong>we do not collect any personal information, and we process everything locally on your device</strong>.
+            </p>
+        </div>
+
+        <!-- Key Privacy Features -->
+        <section id="overview">
+            <h2>Privacy Overview</h2>
+            <div class="highlight-box">
+                <strong>Video to Slides is Privacy-First</strong>
+                <p><span class="badge">✓ No Collection</span> We do not collect personal information, video content, browsing history, or device data.</p>
+                <p><span class="badge">✓ Local Processing</span> All conversions happen locally on your device using client-side JavaScript.</p>
+                <p><span class="badge">✓ No Servers</span> Your video content is never uploaded to our servers.</p>
+                <p><span class="badge">✓ No Analytics</span> We do not track your activity or monitor your usage patterns.</p>
+                <p><span class="badge">✓ No Third Parties</span> We do not share data with advertisers, analytics providers, or other third parties.</p>
+            </div>
+        </section>
+
+        <!-- What We Don't Collect -->
+        <section id="what-we-dont-collect">
+            <h2>What We Do NOT Collect</h2>
+            <p>
+                The Video to Slides extension is designed with privacy as the core principle. We explicitly do not collect, store, or have access to the following:
+            </p>
+
+            <h3>Personally Identifiable Information (PII)</h3>
+            <p>
+                We do not collect or store any personally identifiable information, including but not limited to:
+            </p>
+            <ul>
+                <li>Your name, email address, phone number, or physical address</li>
+                <li>Your account credentials, passwords, or authentication tokens</li>
+                <li>Your financial information, credit card numbers, or payment details</li>
+                <li>Your date of birth, age, gender, or other demographic information</li>
+                <li>Your location, GPS coordinates, or geolocation data</li>
+            </ul>
+
+            <h3>Video Content</h3>
+            <p>
+                We do not collect, store, or have access to any video content you process with the extension. All video data remains on your device and is never transmitted to our servers.
+            </p>
+
+            <h3>Cookies and Tracking Technologies</h3>
+            <p>
+                We do not use cookies, web beacons, pixels, or other tracking technologies to identify you or monitor your behavior. The extension does not set or read cookies.
+            </p>
+
+            <h3>Browsing History</h3>
+            <p>
+                We do not collect, access, or monitor your browsing history, visited websites, or any information about websites you visit.
+            </p>
+
+            <h3>Device Identifiers and Information</h3>
+            <p>
+                We do not collect device identifiers, hardware IDs, MAC addresses, serial numbers, or other unique identifiers that could be used to identify your device.
+            </p>
+
+            <h3>IP Address</h3>
+            <p>
+                We do not log or collect your IP address. Your internet traffic is not monitored or inspected by us.
+            </p>
+
+            <h3>Usage Analytics and Activity Data</h3>
+            <p>
+                We do not collect any analytics data about how you use the extension, what features you access, how frequently you use the extension, or any other usage metrics.
+            </p>
+        </section>
+
+        <!-- How Data is Processed -->
+        <section id="data-processing">
+            <h2>How Your Data Is Processed</h2>
+
+            <h3>Local, Client-Side Processing</h3>
+            <p>
+                All conversion processing happens entirely on your device using JavaScript running in your browser extension. When you use the Video to Slides extension to convert a video:
+            </p>
+            <ol>
+                <li>The video content is accessed directly from the web page you're viewing</li>
+                <li>The conversion process runs locally on your device using client-side JavaScript</li>
+                <li>The converted slides are generated on your device</li>
+                <li>The slides remain on your device and are not transmitted anywhere</li>
+                <li>No data is sent to our servers or to any third-party services</li>
+            </ol>
+
+            <h3>No Cloud Storage</h3>
+            <p>
+                Your converted slides are not stored in any cloud service. All data remains local to your device. You are responsible for saving, backing up, and managing your converted content.
+            </p>
+
+            <h3>No Server Communication</h3>
+            <p>
+                The extension does not communicate with any backend servers (except for essential extension updates from the Chrome Web Store). Your personal data, video content, and converted slides never leave your device.
+            </p>
+        </section>
+
+        <!-- Permissions -->
+        <section id="permissions">
+            <h2>Extension Permissions</h2>
+            <p>
+                The Video to Slides extension requests the following permissions to function:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Permission</th>
+                        <th>Reason</th>
+                        <th>Data Collected</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>activeTab</strong></td>
+                        <td>Allows the extension to access the currently active web page to extract video content for conversion</td>
+                        <td>None - only used to access the visible page for video processing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>storage</strong></td>
+                        <td>Allows the extension to save user settings and preferences locally on your device</td>
+                        <td>Only your extension settings; no personal or video data</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                These permissions are used solely for the extension's functionality and do not enable collection of personal data.
+            </p>
+        </section>
+
+        <!-- Third-Party Services -->
+        <section id="third-party">
+            <h2>Third-Party Services</h2>
+
+            <h3>No Third-Party Integration</h3>
+            <p>
+                The Video to Slides extension does not use, integrate with, or share data with any third-party services, including:
+            </p>
+            <ul>
+                <li><strong>Analytics Services:</strong> We do not use Google Analytics, Mixpanel, Amplitude, Segment, or any other analytics platform</li>
+                <li><strong>Advertising Networks:</strong> We do not use AdSense, DoubleClick, Facebook Ads, or any advertising network</li>
+                <li><strong>Crash Reporting:</strong> We do not use Sentry, Bugsnag, Firebase Crash Reporting, or similar error tracking services</li>
+                <li><strong>Cloud Services:</strong> We do not use AWS, Google Cloud, Azure, or other cloud providers to store your data</li>
+                <li><strong>Content Delivery Networks:</strong> We do not use CDNs that would have access to your content</li>
+                <li><strong>Payment Processors (beyond Chrome Web Store):</strong> Payment processing is handled entirely by the Chrome Web Store; we do not receive or store your payment information</li>
+            </ul>
+
+            <h3>Chrome Web Store</h3>
+            <p>
+                The only external service the extension communicates with is the Chrome Web Store to check for and download updates. During this process, your browser's standard user agent string and basic device information may be shared with Google (the operator of the Chrome Web Store), in accordance with Google's privacy policies.
+            </p>
+        </section>
+
+        <!-- Data Retention -->
+        <section id="retention">
+            <h2>Data Retention</h2>
+
+            <h3>No Data Stored</h3>
+            <p>
+                Since we do not collect any personal data, we do not retain any data about you. All converted slides and processing occurs locally on your device and is not stored on our servers.
+            </p>
+
+            <h3>Local Storage</h3>
+            <p>
+                The only data stored through the extension is your personal settings and preferences, stored locally on your device through the browser's storage API. This data is never transmitted to us or to any third party.
+            </p>
+
+            <h3>Browser Cache</h3>
+            <p>
+                Your browser may cache website data in accordance with your browser settings. The Video to Slides extension does not control or influence this caching.
+            </p>
+        </section>
+
+        <!-- Children's Privacy -->
+        <section id="children">
+            <h2>Children's Privacy</h2>
+            <p>
+                The Video to Slides extension is designed for users age 13 and older. We do not knowingly collect or solicit information from children under 13. If we become aware that a child under 13 has used the extension, we reserve the right to prohibit access. Parents or guardians who believe their child has used the extension are encouraged to contact us at the email provided below.
+            </p>
+            <p>
+                Since the extension does not collect personal information and processes all data locally, there is minimal privacy risk for child users. However, parents should supervise their children's use of the extension and ensure compliance with our eligibility requirements.
+            </p>
+        </section>
+
+        <!-- International and Regulatory Compliance -->
+        <section id="international">
+            <h2>International Data Protection & Regulatory Compliance</h2>
+
+            <h3>GDPR (General Data Protection Regulation)</h3>
+            <p>
+                The Video to Slides extension complies with the GDPR. Since we do not collect personal data, GDPR's requirements regarding data subject rights, data processing agreements, and data protection impact assessments are not applicable. There is no personal data subject to GDPR protections.
+            </p>
+
+            <h3>CCPA (California Consumer Privacy Act)</h3>
+            <p>
+                The Video to Slides extension complies with the CCPA. Since we do not collect, sell, or share personal information as defined by the CCPA, the CCPA's requirements regarding data collection notice, opt-out rights, and data deletion are not applicable.
+            </p>
+
+            <h3>Other International Laws</h3>
+            <p>
+                Because we do not collect personal data, the Video to Slides extension complies with all international privacy laws, including but not limited to:
+            </p>
+            <ul>
+                <li>LGPD (Brazil's Lei Geral de Proteção de Dados)</li>
+                <li>PIPEDA (Canada's Personal Information Protection and Electronic Documents Act)</li>
+                <li>POPIA (South Africa's Protection of Personal Information Act)</li>
+                <li>PDPA (Thailand's Personal Data Protection Act)</li>
+                <li>Other country-specific privacy laws</li>
+            </ul>
+        </section>
+
+        <!-- Security -->
+        <section id="security">
+            <h2>Security</h2>
+            <p>
+                While the Video to Slides extension does not collect personal data, we are committed to the security of our extension:
+            </p>
+            <ul>
+                <li>The extension is regularly reviewed and updated to fix security vulnerabilities</li>
+                <li>All code is processed locally on your device with no remote execution</li>
+                <li>We recommend keeping your browser and extensions up to date</li>
+                <li>We recommend using strong, unique passwords for your browser and accounts</li>
+            </ul>
+        </section>
+
+        <!-- Changes to Privacy Policy -->
+        <section id="changes">
+            <h2>Changes to This Privacy Policy</h2>
+            <p>
+                We may update this Privacy Policy from time to time to reflect changes in our practices, technology, legal requirements, or other factors. The "Last Updated" date at the top of this page indicates when this Privacy Policy was last modified. Your continued use of the Video to Slides extension following the posting of changes to this Privacy Policy constitutes your acceptance of those changes. We encourage you to review this Privacy Policy periodically to stay informed about how we protect your privacy.
+            </p>
+        </section>
+
+        <!-- Contact Us -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>
+                If you have questions about this Privacy Policy, the Video to Slides extension's privacy practices, or how we handle your data, please contact us at:
+            </p>
+            <p>
+                <strong>Email:</strong> <a href="mailto:salfahad285@gmail.com">salfahad285@gmail.com</a>
+            </p>
+            <p>
+                We will respond to your inquiry within 30 days.
+            </p>
+        </section>
+
+        <!-- Summary -->
+        <section id="summary">
+            <div class="highlight-box">
+                <strong>Privacy Policy Summary</strong>
+                <p><strong>What We Collect:</strong> Nothing. We do not collect personal data, video content, cookies, or any identifying information.</p>
+                <p><strong>How We Process Data:</strong> All processing happens locally on your device. No data is sent to servers or third parties.</p>
+                <p><strong>Why This Matters:</strong> Your videos remain private, your browsing habits are not tracked, and your personal information is never at risk.</p>
+                <p><strong>Your Rights:</strong> Since we don't collect data, there's nothing to request, delete, or export. Your privacy is preserved by design.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Video to Slides</h4>
+                <ul>
+                    <li><a href="terms-of-service.html">Terms of Service</a></li>
+                    <li><a href="#privacy-policy">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="mailto:salfahad285@gmail.com">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Video to Slides. All rights reserved. | Last Updated: March 12, 2026</p>
+        </div>
+    </footer>
+</body>
+</html>
